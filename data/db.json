@@ -38,30 +38,30 @@
       "updatedAt": "2026-11-23T21:33:13.804Z"
     },
     {
-      "id": "322ee8d6-0b9c-4e1e-80ec-6293da527c27",
-      "name": "Waka 20k тяг",
+      "id": "ae1403bf-2386-4983-9366-0f909eec3e32",
+      "name": "Pafos 20k тяг",
       "category": "Одноразки",
       "badge": "",
-      "price": 1600,
+      "price": 1800,
       "oldPrice": 0,
       "puffs": "20.000",
       "strength": "",
       "stock": true,
-      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796127497999-photo_2026-12-01_15-41-54.jpg",
+      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796127574141-photo_2026-12-01_15-41-53.jpg",
       "description": "",
       "flavors": [
         {
-          "name": "Мармелад",
+          "name": "Экзотический",
           "available": true
         },
         {
-          "name": "Чупа чупс яблоко",
+          "name": "Кокосовое мороженое",
           "available": true
         }
       ],
-      "updatedAt": "2026-12-01T12:18:36.575Z",
+      "updatedAt": "2026-12-01T12:19:54.506Z",
       "order": 2,
-      "createdAt": "2026-12-01T12:18:36.575Z"
+      "createdAt": "2026-12-01T12:19:54.506Z"
     }
   ]
 }
