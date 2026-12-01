@@ -36,6 +36,32 @@
       ],
       "createdAt": "2026-11-23T20:26:32.389Z",
       "updatedAt": "2026-11-23T21:33:13.804Z"
+    },
+    {
+      "id": "322ee8d6-0b9c-4e1e-80ec-6293da527c27",
+      "name": "Waka 20k тяг",
+      "category": "Одноразки",
+      "badge": "",
+      "price": 1600,
+      "oldPrice": 0,
+      "puffs": "20.000",
+      "strength": "",
+      "stock": true,
+      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796127497999-photo_2026-12-01_15-41-54.jpg",
+      "description": "",
+      "flavors": [
+        {
+          "name": "Мармелад",
+          "available": true
+        },
+        {
+          "name": "Чупа чупс яблоко",
+          "available": true
+        }
+      ],
+      "updatedAt": "2026-12-01T12:18:36.575Z",
+      "order": 2,
+      "createdAt": "2026-12-01T12:18:36.575Z"
     }
   ]
 }
