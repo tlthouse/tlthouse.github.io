@@ -16,36 +16,6 @@
   },
   "products": [
     {
-      "id": "toro-3500",
-      "order": 2,
-      "name": "Ашка Topol 3500",
-      "category": "Одноразки",
-      "badge": "3500 ТЯГ",
-      "price": 350,
-      "oldPrice": 0,
-      "puffs": "3500",
-      "strength": "",
-      "stock": true,
-      "image": "https://raw.githubusercontent.com/mmatooker-rgb/tlt-house/main/docs/uploads/1795468905943-IMG_3246.jpg",
-      "description": "Одноразовое устройство на 3500 тяг. Удобно брать с собой.",
-      "flavors": [
-        {
-          "name": "Жевательная резинка",
-          "available": false
-        },
-        {
-          "name": "Кокосовая мечта",
-          "available": true
-        },
-        {
-          "name": "Сочный персик",
-          "available": false
-        }
-      ],
-      "createdAt": "2026-11-23T20:26:32.389Z",
-      "updatedAt": "2026-11-24T12:23:33.771Z"
-    },
-    {
       "id": "topol-gemini-s",
       "order": 3,
       "name": "Ашка Topol Gemini S",
