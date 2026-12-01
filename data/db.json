@@ -16,28 +16,6 @@
   },
   "products": [
     {
-      "id": "topol-gemini-s",
-      "order": 3,
-      "name": "Ашка Topol Gemini S",
-      "category": "Одноразки",
-      "badge": "2 ВКУСА В ОДНОМ",
-      "price": 250,
-      "oldPrice": 0,
-      "puffs": "3000",
-      "strength": "",
-      "stock": true,
-      "image": "https://raw.githubusercontent.com/mmatooker-rgb/tlt-house/main/docs/uploads/1795469434064-IMG_3235.jpg",
-      "description": "В одном устройстве два бака с разными вкусами — переключайтесь когда захотите.",
-      "flavors": [
-        {
-          "name": "Свежая мята/Апельсиновый фреш",
-          "available": true
-        }
-      ],
-      "createdAt": "2026-11-23T20:26:32.389Z",
-      "updatedAt": "2026-11-23T21:30:50.184Z"
-    },
-    {
       "id": "micool-1200",
       "order": 4,
       "name": "micool 1200",
