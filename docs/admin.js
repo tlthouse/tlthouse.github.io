@@ -17,7 +17,11 @@ function ghConfig() {
 const GH = ghConfig();
 const rawBase = () => GH ? `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}` : '';
 
-let token = localStorage.getItem('tlt_gh_token') || '';
+function cleanToken(v) { return String(v == null ? '' : v).replace(/[^A-Za-z0-9_]/g, ''); }
+
+const storedToken = localStorage.getItem('tlt_gh_token') || '';
+let token = cleanToken(storedToken);
+if (token && token !== storedToken) localStorage.setItem('tlt_gh_token', token);
 let passHash = localStorage.getItem('tlt_admin_hash') || '';
 let dbSha = '';
 let data = { settings: {}, products: [] };
@@ -62,7 +66,7 @@ async function ghApi(path, options = {}) {
     ...options,
     headers: {
       Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${cleanToken(token)}`,
       'Content-Type': 'application/json',
       ...(options.headers || {})
     }
@@ -82,18 +86,30 @@ async function loadDb() {
   return await localApi('/api/admin/db');
 }
 
+async function putDb(message) {
+  const res = await ghApi(`/repos/${GH.owner}/${GH.repo}/contents/data/db.json`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      message,
+      content: b64encode(JSON.stringify(data, null, 2)),
+      sha: dbSha,
+      branch: GH.branch
+    })
+  });
+  dbSha = res.content.sha;
+}
+
 async function persistDb(message) {
   if (GH) {
-    const res = await ghApi(`/repos/${GH.owner}/${GH.repo}/contents/data/db.json`, {
-      method: 'PUT',
-      body: JSON.stringify({
-        message,
-        content: b64encode(JSON.stringify(data, null, 2)),
-        sha: dbSha,
-        branch: GH.branch
-      })
-    });
-    dbSha = res.content.sha;
+    try {
+      await putDb(message);
+    } catch (e) {
+      if (!/does not match|sha|409/i.test(e.message)) throw e;
+      // Файл изменился в другой вкладке/на телефоне — возьмём свежий SHA и повторим запись.
+      const file = await ghApi(`/repos/${GH.owner}/${GH.repo}/contents/data/db.json?ref=${encodeURIComponent(GH.branch)}`);
+      dbSha = file.sha;
+      await putDb(message);
+    }
   } else {
     await localApi('/api/admin/db', { method: 'PUT', body: JSON.stringify({ db: data }) });
   }
@@ -225,9 +241,15 @@ function openEditor(product) {
   $('#flavorsEditor').onclick = (e) => { if (e.target.closest('[data-remove-flavor]')) e.target.closest('.flavor-row').remove(); };
   $('#pickImage').onclick = () => $('#imageFile').click();
   $('#imageUrl').oninput = (e) => { $('#uploadPreview').innerHTML = e.target.value ? `<img src="${esc(e.target.value)}" alt="">` : '📷'; };
+  const saveBtn = $('#productForm button[type=submit]');
+  const saveLabel = saveBtn ? saveBtn.textContent : 'Сохранить';
+  let uploading = false;
+
   $('#imageFile').onchange = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    uploading = true;
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Загружаем фото...'; }
     try {
       toast('Загружаем фото...');
       const dataUrl = await new Promise((resolve, reject) => {
@@ -239,12 +261,25 @@ function openEditor(product) {
       const url = await uploadImage(file.name, dataUrl);
       $('#imageUrl').value = url;
       $('#uploadPreview').innerHTML = `<img src="${esc(url)}" alt="">`;
-      toast('Фото загружено');
+      if (editingId) {
+        const current = data.products.find((p) => p.id === editingId);
+        if (current) {
+          current.image = url;
+          current.updatedAt = new Date().toISOString();
+          await persistDb(`Attach image to ${current.name}`);
+        }
+      }
+      toast('Фото загружено и привязано');
     } catch (err) { toast(err.message); }
+    finally {
+      uploading = false;
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = saveLabel; }
+    }
   };
 
   $('#productForm').onsubmit = async (e) => {
     e.preventDefault();
+    if (uploading) { toast('Дождитесь окончания загрузки фото'); return; }
     const form = new FormData(e.target);
     const payload = {
       id: editingId || uid(),
@@ -338,8 +373,9 @@ async function refresh() {
 async function init() {
   $('#setupForm').onsubmit = async (e) => {
     e.preventDefault();
-    const newToken = $('#setupToken').value.trim();
+    const newToken = cleanToken($('#setupToken').value);
     const password = $('#setupPassword').value;
+    if (!newToken) { toast('Вставьте GitHub-токен латинскими буквами и цифрами'); return; }
     try {
       await fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${newToken}`, Accept: 'application/vnd.github+json' } })
         .then((r) => { if (!r.ok) throw new Error('GitHub не принял токен'); return r.json(); });

@@ -1,6 +1,5 @@
-// Заполните owner после создания репозитория, например: 'ivanchev'
 window.TLT_GH = {
-  owner: 'mmatooker-rgb',
-  repo: 'tlt-house',
+  owner: 'tlthouse',
+  repo: 'tlthouse.github.io',
   branch: 'main'
 };
