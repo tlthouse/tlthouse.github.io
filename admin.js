@@ -17,7 +17,11 @@ function ghConfig() {
 const GH = ghConfig();
 const rawBase = () => GH ? `https://raw.githubusercontent.com/${GH.owner}/${GH.repo}/${GH.branch}` : '';
 
-let token = localStorage.getItem('tlt_gh_token') || '';
+function cleanToken(v) { return String(v == null ? '' : v).replace(/[^A-Za-z0-9_]/g, ''); }
+
+const storedToken = localStorage.getItem('tlt_gh_token') || '';
+let token = cleanToken(storedToken);
+if (token && token !== storedToken) localStorage.setItem('tlt_gh_token', token);
 let passHash = localStorage.getItem('tlt_admin_hash') || '';
 let dbSha = '';
 let data = { settings: {}, products: [] };
@@ -62,7 +66,7 @@ async function ghApi(path, options = {}) {
     ...options,
     headers: {
       Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${cleanToken(token)}`,
       'Content-Type': 'application/json',
       ...(options.headers || {})
     }
@@ -73,29 +77,51 @@ async function ghApi(path, options = {}) {
   return body;
 }
 
+async function fetchRemoteDb() {
+  const file = await ghApi(`/repos/${GH.owner}/${GH.repo}/contents/data/db.json?ref=${encodeURIComponent(GH.branch)}`);
+  dbSha = file.sha;
+  return JSON.parse(b64decode(file.content));
+}
+
 async function loadDb() {
-  if (GH) {
-    const file = await ghApi(`/repos/${GH.owner}/${GH.repo}/contents/data/db.json?ref=${encodeURIComponent(GH.branch)}`);
-    dbSha = file.sha;
-    return JSON.parse(b64decode(file.content));
-  }
+  if (GH) return await fetchRemoteDb();
   return await localApi('/api/admin/db');
 }
 
-async function persistDb(message) {
-  if (GH) {
-    const res = await ghApi(`/repos/${GH.owner}/${GH.repo}/contents/data/db.json`, {
-      method: 'PUT',
-      body: JSON.stringify({
-        message,
-        content: b64encode(JSON.stringify(data, null, 2)),
-        sha: dbSha,
-        branch: GH.branch
-      })
-    });
-    dbSha = res.content.sha;
-  } else {
+async function putDb(message) {
+  const res = await ghApi(`/repos/${GH.owner}/${GH.repo}/contents/data/db.json`, {
+    method: 'PUT',
+    body: JSON.stringify({
+      message,
+      content: b64encode(JSON.stringify(data, null, 2)),
+      sha: dbSha,
+      branch: GH.branch
+    })
+  });
+  dbSha = res.content.sha;
+}
+
+async function persistDb(message, opts = {}) {
+  if (!GH) {
     await localApi('/api/admin/db', { method: 'PUT', body: JSON.stringify({ db: data }) });
+    return;
+  }
+  const deleted = new Set(opts.deletedIds || []);
+  // Перед КАЖДОЙ записью берём свежую версию файла с GitHub,
+  // чтобы не попадать на «sha does not match».
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const remote = await fetchRemoteDb();
+      const localIds = new Set(data.products.map((p) => p.id));
+      const extras = (remote.products || []).filter((p) => !localIds.has(p.id) && !deleted.has(p.id));
+      if (extras.length) data.products = data.products.concat(extras);
+      if (deleted.size) data.products = data.products.filter((p) => !deleted.has(p.id));
+      await putDb(message);
+      return;
+    } catch (e) {
+      if (!/does not match|sha|409/i.test(e.message) || attempt === 2) throw e;
+      await new Promise((resolve) => setTimeout(resolve, 300 * (attempt + 1)));
+    }
   }
 }
 
@@ -146,7 +172,7 @@ function renderAdminProducts() {
     if (!confirm('Удалить товар?')) return;
     try {
       data.products = data.products.filter((p) => p.id !== b.dataset.delete);
-      await persistDb(`Delete product ${b.dataset.delete}`);
+      await persistDb(`Delete product ${b.dataset.delete}`, { deletedIds: [b.dataset.delete] });
       toast('Товар удалён');
       await refresh();
     } catch (e) { toast(e.message); }
@@ -357,8 +383,9 @@ async function refresh() {
 async function init() {
   $('#setupForm').onsubmit = async (e) => {
     e.preventDefault();
-    const newToken = $('#setupToken').value.trim();
+    const newToken = cleanToken($('#setupToken').value);
     const password = $('#setupPassword').value;
+    if (!newToken) { toast('Вставьте GitHub-токен латинскими буквами и цифрами'); return; }
     try {
       await fetch('https://api.github.com/user', { headers: { Authorization: `Bearer ${newToken}`, Accept: 'application/vnd.github+json' } })
         .then((r) => { if (!r.ok) throw new Error('GitHub не принял токен'); return r.json(); });
