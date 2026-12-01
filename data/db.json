@@ -114,6 +114,32 @@
       "updatedAt": "2026-12-01T12:25:05.509Z",
       "order": 4,
       "createdAt": "2026-12-01T12:25:05.509Z"
+    },
+    {
+      "id": "cc15201d-6551-4c09-b0dd-f8021a50dca2",
+      "name": "Жижа annima love",
+      "category": "Одноразки",
+      "badge": "",
+      "price": 0,
+      "oldPrice": 0,
+      "puffs": "",
+      "strength": "50 MG",
+      "stock": true,
+      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796128899379-photo_2026-12-01_15-41-49.jpg",
+      "description": "",
+      "flavors": [
+        {
+          "name": "Кислый персик маракуйя",
+          "available": true
+        },
+        {
+          "name": "Кислый лайм черешня",
+          "available": true
+        }
+      ],
+      "updatedAt": "2026-12-01T12:42:10.654Z",
+      "order": 5,
+      "createdAt": "2026-12-01T12:42:10.654Z"
     }
   ]
 }
