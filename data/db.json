@@ -16,36 +16,6 @@
   },
   "products": [
     {
-      "id": "koma-81",
-      "order": 1,
-      "name": "KOMA 81 mg",
-      "category": "Жижа",
-      "badge": "❗️СКИДКА❗️",
-      "price": 350,
-      "oldPrice": 400,
-      "puffs": "",
-      "strength": "81 mg",
-      "stock": true,
-      "image": "https://raw.githubusercontent.com/mmatooker-rgb/tlt-house/main/docs/uploads/1795469277601-IMG_3247.jpg",
-      "description": "Жижа для заправки. Насыщенный вкус и плотная затяжка.",
-      "flavors": [
-        {
-          "name": "Ягодный редбулл",
-          "available": true
-        },
-        {
-          "name": "Морозные лесные ягоды",
-          "available": false
-        },
-        {
-          "name": "Ледяной виноград",
-          "available": true
-        }
-      ],
-      "createdAt": "2026-11-23T20:26:32.388Z",
-      "updatedAt": "2026-11-25T08:17:18.125Z"
-    },
-    {
       "id": "toro-3500",
       "order": 2,
       "name": "Ашка Topol 3500",
