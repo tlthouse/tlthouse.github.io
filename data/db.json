@@ -38,82 +38,82 @@
       "updatedAt": "2026-11-23T21:33:13.804Z"
     },
     {
-      "id": "ae1403bf-2386-4983-9366-0f909eec3e32",
-      "name": "Pafos 20k тяг",
+      "id": "322ee8d6-0b9c-4e1e-80ec-6293da527c27",
+      "name": "Waka 20k тяг",
       "category": "Одноразки",
-      "badge": "",
-      "price": 1800,
+      "badge": "ХИТ",
+      "price": 1600,
       "oldPrice": 0,
       "puffs": "20.000",
       "strength": "",
       "stock": true,
-      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796127574141-photo_2026-12-01_15-41-53.jpg",
+      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796127497999-photo_2026-12-01_15-41-54.jpg",
       "description": "",
       "flavors": [
         {
-          "name": "Экзотический",
+          "name": "Мармелад",
           "available": true
         },
         {
-          "name": "Кокосовое мороженое",
+          "name": "Чупа чупс яблоко",
           "available": true
         }
       ],
-      "updatedAt": "2026-12-01T12:19:54.506Z",
+      "updatedAt": "2026-12-01T12:28:36.211Z",
       "order": 2,
-      "createdAt": "2026-12-01T12:19:54.506Z"
+      "createdAt": "2026-12-01T12:18:36.575Z"
     },
     {
-      "id": "f5506650-e4e4-4cf7-aad8-bf29be6cef51",
-      "name": "Жижа annima love",
+      "id": "f5d3c454-55f5-4ecf-bb2f-8db21edaef69",
+      "name": "HYPPE 50K ТЯГ",
       "category": "Одноразки",
       "badge": "",
-      "price": 450,
-      "oldPrice": 0,
-      "puffs": "",
-      "strength": "50",
+      "price": 1200,
+      "oldPrice": 1500,
+      "puffs": "50.000",
+      "strength": "",
       "stock": true,
-      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796127802883-photo_2026-12-01_15-41-49.jpg",
+      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796127661716-photo_2026-12-01_15-41-42.jpg",
       "description": "",
       "flavors": [
         {
-          "name": "Кислый персик маракуйя",
+          "name": "BLUE RAZZ LEMONADE",
           "available": true
         },
         {
-          "name": "Кислый лайм черешня",
+          "name": "BLACK CURRANT RAZZ",
           "available": true
         }
       ],
-      "updatedAt": "2026-12-01T12:23:54.362Z",
+      "updatedAt": "2026-12-01T12:21:33.366Z",
       "order": 3,
-      "createdAt": "2026-12-01T12:23:54.362Z"
+      "createdAt": "2026-12-01T12:21:33.366Z"
     },
     {
-      "id": "20276d17-f039-48e6-9e03-fc5aada7423f",
-      "name": "Жижа  PODONKI",
-      "category": "Жижа",
-      "badge": "",
-      "price": 450,
+      "id": "4f02e4c4-c2c2-46dd-914a-32be4243e4d2",
+      "name": "FUNKYLANDS 15K",
+      "category": "Одноразки",
+      "badge": "ХИТ",
+      "price": 600,
       "oldPrice": 0,
-      "puffs": "",
-      "strength": "20",
+      "puffs": "15.000",
+      "strength": "",
       "stock": true,
-      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796127962620-photo_2026-12-01_15-41-56.jpg",
+      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796127885506-photo_2026-12-01_15-41-51.jpg",
       "description": "",
       "flavors": [
         {
-          "name": "Ледяной личи виноград мята",
+          "name": "Двойное яблоко лед",
           "available": true
         },
         {
-          "name": "Black currant halls",
+          "name": "Черника клюква вишня",
           "available": true
         }
       ],
-      "updatedAt": "2026-12-01T12:26:50.357Z",
+      "updatedAt": "2026-12-01T12:25:05.509Z",
       "order": 4,
-      "createdAt": "2026-12-01T12:26:50.357Z"
+      "createdAt": "2026-12-01T12:25:05.509Z"
     }
   ]
 }
