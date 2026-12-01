@@ -77,12 +77,14 @@ async function ghApi(path, options = {}) {
   return body;
 }
 
+async function fetchRemoteDb() {
+  const file = await ghApi(`/repos/${GH.owner}/${GH.repo}/contents/data/db.json?ref=${encodeURIComponent(GH.branch)}`);
+  dbSha = file.sha;
+  return JSON.parse(b64decode(file.content));
+}
+
 async function loadDb() {
-  if (GH) {
-    const file = await ghApi(`/repos/${GH.owner}/${GH.repo}/contents/data/db.json?ref=${encodeURIComponent(GH.branch)}`);
-    dbSha = file.sha;
-    return JSON.parse(b64decode(file.content));
-  }
+  if (GH) return await fetchRemoteDb();
   return await localApi('/api/admin/db');
 }
 
@@ -99,15 +101,21 @@ async function putDb(message) {
   dbSha = res.content.sha;
 }
 
-async function persistDb(message) {
+async function persistDb(message, opts = {}) {
   if (GH) {
     try {
       await putDb(message);
     } catch (e) {
       if (!/does not match|sha|409/i.test(e.message)) throw e;
-      // Файл изменился в другой вкладке/на телефоне — возьмём свежий SHA и повторим запись.
-      const file = await ghApi(`/repos/${GH.owner}/${GH.repo}/contents/data/db.json?ref=${encodeURIComponent(GH.branch)}`);
-      dbSha = file.sha;
+      // Файл изменился в другой вкладке/на телефоне.
+      // Берём свежую версию, сохраняем чужие товары и повторяем запись,
+      // чтобы ничего не потерялось.
+      const remote = await fetchRemoteDb();
+      const deleted = new Set(opts.deletedIds || []);
+      const localIds = new Set(data.products.map((p) => p.id));
+      const extras = (remote.products || []).filter((p) => !localIds.has(p.id) && !deleted.has(p.id));
+      if (extras.length) data.products = data.products.concat(extras);
+      if (deleted.size) data.products = data.products.filter((p) => !deleted.has(p.id));
       await putDb(message);
     }
   } else {
@@ -162,7 +170,7 @@ function renderAdminProducts() {
     if (!confirm('Удалить товар?')) return;
     try {
       data.products = data.products.filter((p) => p.id !== b.dataset.delete);
-      await persistDb(`Delete product ${b.dataset.delete}`);
+      await persistDb(`Delete product ${b.dataset.delete}`, { deletedIds: [b.dataset.delete] });
       toast('Товар удалён');
       await refresh();
     } catch (e) { toast(e.message); }
