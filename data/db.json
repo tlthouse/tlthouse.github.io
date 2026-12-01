@@ -140,6 +140,32 @@
       "updatedAt": "2026-12-01T12:42:10.654Z",
       "order": 5,
       "createdAt": "2026-12-01T12:42:10.654Z"
+    },
+    {
+      "id": "8bab9fc0-080e-4d60-b6f2-b0cfad3d63a2",
+      "name": "Жижа PODONKI",
+      "category": "Одноразки",
+      "badge": "",
+      "price": 450,
+      "oldPrice": 0,
+      "puffs": "",
+      "strength": "20 MG",
+      "stock": true,
+      "image": "https://raw.githubusercontent.com/tlthouse/tlthouse.github.io/main/docs/uploads/1796128961881-photo_2026-12-01_15-41-56.jpg",
+      "description": "",
+      "flavors": [
+        {
+          "name": "Ледяной личи виноград мята",
+          "available": true
+        },
+        {
+          "name": "Blackcurrant halls",
+          "available": true
+        }
+      ],
+      "updatedAt": "2026-12-01T12:43:37.973Z",
+      "order": 6,
+      "createdAt": "2026-12-01T12:43:37.973Z"
     }
   ]
 }
